@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 778: Solved Variants of the Clique-Building and Degree Games"
+  description: >-
+    Lean 4 formalization of all six solved variants of Erdős Problem 778 from
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/778.lean), following
+    Malekshahian and Spiro (2024) and adapting Gebauer's (2012) clique-building strategy.
+    In the unbiased clique game Clique(n) on the edges of K_n (Alice and Bob alternating one
+    edge per turn, Alice winning if her maximum clique size strictly exceeds Bob's), we prove
+    that an Alice win on K_n implies a Bob win on K_{n+1} and K_{n+2} for n >= 2
+    (clique_succ), and on K_{n+3} for n >= 25 (clique_add_three), yielding a lower natural
+    density of at least 3/4 for the set of board sizes won by Bob (clique_density).
+    In the unbiased maximum-degree game Star(n), we prove that an Alice win on K_n implies a
+    Bob win on K_{n+1} and K_{n+2} for n >= 3 (star_succ), yielding a lower natural density
+    of at least 2/3 for Bob's winning board sizes (star_density).
+    Finally, in the (1,4)-biased clique game where Bob claims four edges per turn and wins
+    whenever his clique number strictly exceeds Alice's, we prove that Bob wins for all
+    sufficiently large n (biased_four), combining an Erdős-Selfridge potential blocker on one
+    edge per turn with a nested shrinking-pool Gebauer clique builder on the remaining three
+    edges per turn. All six theorems match the upstream formal-conjectures statements verbatim
+    and use only the standard axioms propext, Classical.choice, and Quot.sound.
+  authors:
+    - "YEH LI WEI (GitHub: YeiSimon)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "YEH LI WEI (GitHub: YeiSimon)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C57", "91A46", "91A43"]
+
+sources:
+  - title: "On a clique-building game of Erdős"
+    authors:
+      - "Alexandru Malekshahian"
+      - "Sam Spiro"
+    id: "arXiv:2410.18304"
+    type: "paper"
+    location: "https://arxiv.org/abs/2410.18304"
+    relationship: "formalizes"
+    note: >-
+      Formalizes Propositions 5 and 6 (clique_succ), Proposition 7 with the R(3,4) <= 10
+      Remark 8 endgame (clique_add_three), Theorem 1 (clique_density), Theorem 3 via
+      Proposition 13 and Theorem 12 (biased_four), Propositions 9 and 10 (star_succ), and
+      Theorem 2 (star_density).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the Clique-Game (preprint: A Strategy for Maker in the Clique Game which Helps to Tackle some Open Problems by Beck)"
+    authors:
+      - "Heidi Gebauer"
+    id: "European J. Combin. 33 (2012), 8-19; arXiv:0909.4362"
+    type: "paper"
+    location: "https://arxiv.org/abs/0909.4362"
+    relationship: "adapts"
+    note: >-
+      Adapts Gebauer's nested shrinking-pool clique-building strategy (Section 3, Lemma 3.2,
+      Proposition 3.4, Theorem 2) with explicit integer recursion constants (triangle-phase
+      builder using three edges per turn, explicit threshold n >= 2^96) to supply the builder
+      half of biased_four.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A miscellany of Erdős problems"
+    authors:
+      - "Richard K. Guy"
+    id: "Amer. Math. Monthly 90 (1983), 118-120"
+    type: "paper"
+    relationship: "background"
+    note: "Early published source recording Erdős's clique-building game questions."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #778"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://www.erdosproblems.com/778"
+    type: "other"
+    location: "https://www.erdosproblems.com/778"
+    relationship: "background"
+    note: "Problem list entry cataloging Erdős Problem 778 and its solved variants."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/778.lean"
+    relationship: "builds-on"
+    note: >-
+      All six theorem statements and all game definitions (boardEdges, FirstWins,
+      BiasedFirstWins, graphOf, AliceWinsClique, AliceWinsBiasedClique, AliceWinsStar) are
+      copied verbatim from FormalConjectures/ErdosProblems/778.lean. Set.partialDensity and
+      Set.lowerDensity are copied verbatim from
+      FormalConjecturesForMathlib/Data/Set/Density.lean.
+
+status:
+  scope: >-
+    Formalizes and proves all six solved variant theorems of Erdős Problem 778 from
+    FormalConjectures/ErdosProblems/778.lean with no weakened statements or added hypotheses.
+    The three main open parts of Erdős Problem 778 (parts.i, parts.ii, and parts.iii) remain
+    open research problems and are not claimed or formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted Lean 4 formalization using Claude Code agents, checked with Lean 4 v4.36.0,
+        Mathlib, and lake comparator with bundled independent kernels.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux build server (sp1)"
+      prompting_notes: >-
+        Human-directed decomposition into modular files (game core, strategy-stealing proofs for
+        clique and degree games, gap-to-density corollaries, Erdős-Selfridge blocker, and
+        explicit-constant Gebauer builder), with human oversight and publication approval.
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean 4 proofs were written with AI agent assistance (Claude Code / Claude Opus 5.5)
+    under the direction of YEH LI WEI. The challenge definitions and theorem statements were
+    copied verbatim from google-deepmind/formal-conjectures. Mathematical soundness is
+    verified by the Lean 4 kernel and Comparator independent kernels.
+
+fidelity:
+  divergences: >-
+    None in any of the six compared theorem statements or their definitions: every definition
+    and theorem signature matches FormalConjectures/ErdosProblems/778.lean and
+    FormalConjecturesForMathlib/Data/Set/Density.lean verbatim. In biased_four, the proof
+    constructs an explicit winning strategy for all n >= 2^96 (using m = 3 triangle-attachment
+    phases in Gebauer's builder), which establishes the exact asymptotic Filter.atTop statement
+    without modifying the theorem.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified via clean lake build on Lean 4 v4.36.0, #print axioms confirming only propext,
+    Classical.choice, and Quot.sound for all six theorems, and local lake comparator check
+    with nanoda_bin and con-ron against Challenge.lean.
+
+alignment:
+  namespace: "Erdos778"
+  statements:
+    - source: "Malekshahian-Spiro (2024), Propositions 5 and 6"
+      lean: "Erdos778.erdos_778.variants.clique_succ"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: AliceWinsClique n (n >= 2) implies ¬ AliceWinsClique (n + 1) ∧ ¬ AliceWinsClique (n + 2)."
+    - source: "Malekshahian-Spiro (2024), Proposition 7 and Remark 8"
+      lean: "Erdos778.erdos_778.variants.clique_add_three"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: AliceWinsClique n (n >= 25) implies ¬ AliceWinsClique (n + 3), using R(3,4) <= 10."
+    - source: "Malekshahian-Spiro (2024), Theorem 1"
+      lean: "Erdos778.erdos_778.variants.clique_density"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: lower natural density of {n | ¬ AliceWinsClique n} is at least 3/4."
+    - source: "Malekshahian-Spiro (2024), Theorem 3 (Proposition 13 + Theorem 12) and Gebauer (2012), Theorem 2"
+      lean: "Erdos778.erdos_778.variants.biased_four"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: eventually in Filter.atTop, ¬ AliceWinsBiasedClique 4 n (proved constructively for n >= 2^96)."
+    - source: "Malekshahian-Spiro (2024), Propositions 9 and 10"
+      lean: "Erdos778.erdos_778.variants.star_succ"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: AliceWinsStar n (n >= 3) implies ¬ AliceWinsStar (n + 1) ∧ ¬ AliceWinsStar (n + 2)."
+    - source: "Malekshahian-Spiro (2024), Theorem 2"
+      lean: "Erdos778.erdos_778.variants.star_density"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: lower natural density of {n | ¬ AliceWinsStar n} is at least 2/3."
+
+acknowledgements: >-
+  Mathlib contributors, the google-deepmind/formal-conjectures project for the formal problem
+  statements and definitions, and Alexandru Malekshahian, Sam Spiro, and Heidi Gebauer for the
+  underlying mathematical papers.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos778.erdos_778.variants.clique_succ",
+    "Erdos778.erdos_778.variants.clique_add_three",
+    "Erdos778.erdos_778.variants.clique_density",
+    "Erdos778.erdos_778.variants.biased_four",
+    "Erdos778.erdos_778.variants.star_succ",
+    "Erdos778.erdos_778.variants.star_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
