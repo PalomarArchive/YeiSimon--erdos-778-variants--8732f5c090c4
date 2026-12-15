@@ -18,10 +18,14 @@ project:
     of at least 2/3 for Bob's winning board sizes (star_density).
     Finally, in the (1,4)-biased clique game where Bob claims four edges per turn and wins
     whenever his clique number strictly exceeds Alice's, we prove that Bob wins for all
-    sufficiently large n (biased_four), combining an Erdős-Selfridge potential blocker on one
-    edge per turn with a nested shrinking-pool Gebauer clique builder on the remaining three
-    edges per turn. All six theorems match the upstream formal-conjectures statements verbatim
-    and use only the standard axioms propext, Classical.choice, and Quot.sound.
+    sufficiently large n (biased_four), combining an Erdős-Selfridge potential blocker with a
+    nested shrinking-pool Gebauer clique builder. On each four-edge move Bob includes a
+    maximal-value blocker edge alongside a three-edge triangle or vertex-attachment step for
+    the builder; when the blocker edge already belongs to the builder's three edges, the same
+    edge serves both roles and Bob adds a spare free edge (choosing a spare that does not
+    interfere with remaining eligible candidates during attachment) to complete the four-edge
+    turn. All six theorems match the upstream formal-conjectures statements verbatim and use
+    only the standard axioms propext, Classical.choice, and Quot.sound.
   authors:
     - "YEH LI WEI (GitHub: YeiSimon)"
   license: "Apache-2.0"
@@ -57,9 +61,9 @@ sources:
     relationship: "adapts"
     note: >-
       Adapts Gebauer's nested shrinking-pool clique-building strategy (Section 3, Lemma 3.2,
-      Proposition 3.4, Theorem 2) with explicit integer recursion constants (triangle-phase
-      builder using three edges per turn, explicit threshold n >= 2^96) to supply the builder
-      half of biased_four.
+      Proposition 3.4, Theorem 2) with explicit integer recursion constants (each completed phase
+      adds three clique vertices, running for P0(⌊log₂ n⌋) phases so 3 * P0(⌊log₂ n⌋) >=
+      2 * ⌊log₂ n⌋ + 3 for all n >= 2^96) to supply the builder half of biased_four.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "A miscellany of Erdős problems"
@@ -133,9 +137,10 @@ fidelity:
     None in any of the six compared theorem statements or their definitions: every definition
     and theorem signature matches FormalConjectures/ErdosProblems/778.lean and
     FormalConjecturesForMathlib/Data/Set/Density.lean verbatim. In biased_four, the proof
-    constructs an explicit winning strategy for all n >= 2^96 (using m = 3 triangle-attachment
-    phases in Gebauer's builder), which establishes the exact asymptotic Filter.atTop statement
-    without modifying the theorem.
+    constructs an explicit winning strategy for all n >= 2^96 (running P0(⌊log₂ n⌋) nested
+    phases of Gebauer's builder, each adding three clique vertices, to reach a blue clique of
+    size at least 2 * ⌊log₂ n⌋ + 3), which establishes the exact asymptotic Filter.atTop
+    statement without modifying the theorem.
 
 review:
   status: "self-assessed"

@@ -46,17 +46,23 @@ remain open and are not claimed here.
   `density_lowerBound`) deducing lower density $\ge 3/4$ for `Clique(n)` (`clique_density_proof`)
   and $\ge 2/3$ for `Star(n)` (`star_density_proof`).
 - `Erdos778Proof/BiasedFour.lean`: The Erdős–Selfridge blocker half of `biased_four`
-  (`bob_main`, `es_move_exists`, `biased_four_blocker`). On one of his four edges per turn, Bob
-  minimizes an exponential potential `esPhi` over $k$-cliques with $k = 2\lfloor\log_2 n\rfloor + 3$,
-  keeping Alice's clique number strictly below $k$ given an abstract builder companion.
+  (`bob_main`, `es_move_exists`, `biased_four_blocker`). Each four-edge move by Bob contains a
+  maximal-value blocker edge minimizing an exponential potential `esPhi` over $k$-cliques with
+  $k = 2\lfloor\log_2 n\rfloor + 3$, keeping Alice's clique number strictly below $k$ given an
+  abstract builder companion.
 - `Erdos778Proof/GebauerNum.lean`: Pure natural-number arithmetic core for Gebauer's
   shrinking-pool recursion (`pool_lower`, `runnable_pow`, `three_P0_ge`, `builder_phases`),
-  showing all phases run for $n \ge 2^{96}$ and build a clique of size $3 P_0 \ge 2\lfloor\log_2 n\rfloor + 3$.
+  showing all $P_0(\lfloor\log_2 n\rfloor)$ phases run for $n \ge 2^{96}$ (each completed phase
+  adding three clique vertices) and build a clique of size $3 P_0(\lfloor\log_2 n\rfloor) \ge 2\lfloor\log_2 n\rfloor + 3$.
 - `Erdos778Proof/GebauerStat.lean`: Phase state machine (`GState`, `StateOK`, `PoolOK`) for the
   nested triangle-attachment builder: clean 4-set selection (`exists_clean`), attach steps
   (`attachT`), degree-growth filtering, and phase transitions (`r1att`, `closeT`, `closeD`).
 - `Erdos778Proof/Builder.lean`: Instantiates the blocker contract with the Gebauer builder to
-  prove `biased_four_builder` for all $n \ge 2^{96}$ and hence `biased_four_proof`.
+  prove `biased_four_builder` for all $n \ge 2^{96}$ and hence `biased_four_proof`. On each
+  four-edge move Bob combines a maximal-value blocker edge with the builder's three-edge
+  triangle or candidate-attachment step; when the blocker edge overlaps the builder's three
+  edges, it serves both roles and Bob adds a spare free edge (avoiding other eligible candidates
+  during attachment) to complete the move.
 
 ## Verification
 
